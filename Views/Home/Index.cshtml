@@ -3,6 +3,19 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <h1 class="display-4">Presentacion cabañas</h1>
+    <img src="/imagenes/logo.jpg">
+    <h1> Cabañas Cabadoñas</h1>
+    <h2> Ver cabañas </h2>
+    @foreach(Cabaña item in ViewBag.Complejo.Values)
+    {
+        <div class="cabaña-card">
+        
+            <h3>@item.GetNombre()</h3>
+            <img src="@item.GetFotoPrincipal()" alt="foto cabaña" />
+            <p>Capacidad: @item.GetCapacidad()</p>
+            <a href='@Url.Action("SelectCabaña", "Home", new {id = item.GetId()})'> Ver detalles de @item.GetNombre()</a>
+        </div>
+    }
+
 </div>

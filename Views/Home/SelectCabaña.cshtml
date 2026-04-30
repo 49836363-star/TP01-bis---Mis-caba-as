@@ -1,0 +1,29 @@
+<div class= "cabaña">
+    <h2>
+        <ul>
+            <li>Nombre:@ViewBag.cabaña.GetNombre()</li>
+            <li>Descripcion:@ViewBag.cabaña.GetDescripcion()</li>
+            <li>Capacidad: @ViewBag.cabaña.GetCapacidad()</li>
+            <li>Fotos:</li> 
+            <ol>
+                @foreach(string foto in ViewBag.cabaña.GetFotos())
+                {
+                    <h2>
+                    <li><img src="@foto" width="300"/></li>
+                    </h2>
+                }
+            </ol>
+
+            <li> Ambientes: </li>
+            <ol>
+                @foreach(string ambiente in ViewBag.cabaña.GetAmbientes())
+                {
+                    <h2>
+                    <li>@ambiente</li>
+                    </h2>
+                }
+            </ol>
+        </ul>
+        <a href='@Url.Action("Index", "Home")'>Volver al inicio</a>
+    </h2>
+</div>

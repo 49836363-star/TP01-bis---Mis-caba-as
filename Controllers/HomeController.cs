@@ -15,11 +15,16 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        Complejo c1= new Complejo();
+        ViewBag.Complejo= c1.DevolverCabañas();
         return View();
     }
 
-    public IActionResult Privacy()
+    public IActionResult SelectCabaña(int id)
     {
+        Complejo c1= new Complejo();
+        ViewBag.cabaña = c1.GetCabaña(id);
+        ViewBag.ID= id;
         return View();
     }
 
